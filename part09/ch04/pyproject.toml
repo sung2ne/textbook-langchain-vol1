@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "product-compare-bot"
+version = "0.1.0"
+description = "AI 기반 상품 비교 챗봇"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = "MIT"
+authors = [
+    {name = "Your Name", email = "you@example.com"}
+]
+keywords = ["langchain", "chatbot", "product-compare", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+dependencies = [
+    "langchain-core==1.8.5",
+    "langchain-ollama==1.2.0",
+    "requests==2.34.2",
+    "beautifulsoup4==4.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+product-compare = "product_compare.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/product-compare-bot"

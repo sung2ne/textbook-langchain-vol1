@@ -3,7 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 parser = StrOutputParser()
 
 # 언어 감지

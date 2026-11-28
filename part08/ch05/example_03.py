@@ -1,15 +1,20 @@
-import logging
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
-logger = logging.getLogger(__name__)
+from models import ProductStore
 
 
-class ProductChatbot:
-    def process(self, user_input: str, session_id: str = "default") -> str:
-        logger.info(f"Input: {user_input[:50]}...")
-        response = self._process_internal(user_input, session_id)
-        logger.info(f"Output: {response[:50]}...")
-        return response
+class PriceAlert:
+    def __init__(self):
+        self.alerts = {}  # {url: target_price}
+
+    def add_alert(self, url: str, target_price: int):
+        self.alerts[url] = target_price
+
+    def check_alerts(self, store: ProductStore) -> list[str]:
+        notifications = []
+        for product in store.get_all():
+            if product.url in self.alerts:
+                if product.price <= self.alerts[product.url]:
+                    notifications.append(
+                        f"🔔 {product.name}이 목표가 도달! "
+                        f"현재 {product.price:,}원"
+                    )
+        return notifications

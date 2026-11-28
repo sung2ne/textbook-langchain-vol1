@@ -1,4 +1,5 @@
-def qa(question, documents):
-    context = format_docs(documents)
-    prompt = f"문서: {context}\n질문: {question}"
-    return chain.invoke({"input": prompt})
+def process(user_input):
+    if user_input.startswith("/"):
+        return handle_command(user_input)
+    else:
+        return chat(user_input)

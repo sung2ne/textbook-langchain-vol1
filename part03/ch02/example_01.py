@@ -1,7 +1,7 @@
 from langchain_ollama import ChatOllama
 from langchain_core.messages import SystemMessage, HumanMessage
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 messages = [
     SystemMessage(content="당신은 친절한 Python 튜터입니다. 초보자도 이해할 수 있게 쉽게 설명해주세요."),

@@ -55,16 +55,17 @@ cache = ResponseCache()
 
 
 class ProductChatbot:
-    def chat(self, question: str) -> str:
-        # 캐시 확인
-        cached = cache.get(question)
+    def chat(self, message: str, session_id: str = "default") -> str:
+        # 캐시 확인 (상품 목록을 context로 넣어 목록이 바뀌면 다른 키가 되게 함)
+        products = self._format_products()
+        cached = cache.get(message, products)
         if cached:
             return cached
 
         # LLM 호출
-        response = self._llm_call(question)
+        response = self._llm_call(message, session_id)
 
         # 캐시 저장
-        cache.set(question, response)
+        cache.set(message, response, products)
 
         return response

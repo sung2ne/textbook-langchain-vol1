@@ -1,4 +1,4 @@
-# 최근 10개 메시지만 유지
+# 최근 10개 메시지만 LLM에 보냄 (conversation에는 전체 기록이 남음)
 MAX_MESSAGES = 10
 
 def chat_with_window(user_input):
