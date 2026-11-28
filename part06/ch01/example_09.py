@@ -19,7 +19,7 @@ def get_news_titles(url="https://news.ycombinator.com/"):
 
 
 def summarize_news():
-    llm = ChatOllama(model="llama4")
+    llm = ChatOllama(model="llama3.2")
 
     prompt = ChatPromptTemplate.from_template("""
 다음은 오늘의 주요 기술 뉴스 제목들입니다.

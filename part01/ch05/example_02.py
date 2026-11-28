@@ -1,4 +1,7 @@
 import os
+from dotenv import load_dotenv
+
+load_dotenv()  # .env 파일이 있으면 읽고, 없으면 그냥 넘어갑니다
 
 api_key = os.getenv("OPENAI_API_KEY")
 

@@ -2,7 +2,7 @@ from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 relevance_prompt = ChatPromptTemplate.from_template("""
 질문: {question}

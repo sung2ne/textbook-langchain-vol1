@@ -1,5 +1,6 @@
-{
-    "sentiment": "긍정",
-    "keywords": "제품, 배송, 품질",
-    "original": {"text": "이 제품 정말 좋아요!..."}
-}
+from operator import itemgetter
+from langchain_core.runnables import RunnableLambda
+
+chain = itemgetter("name") | RunnableLambda(lambda x: f"Hello, {x}!")
+result = chain.invoke({"name": "Alice", "age": 30})
+print(result)  # Hello, Alice!

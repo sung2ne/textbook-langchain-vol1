@@ -2,7 +2,7 @@ from langchain_core.prompts import ChatPromptTemplate
 
 # 대화형 템플릿 생성
 template = ChatPromptTemplate.from_messages([
-    ("system", "당신은 {role}입니다. {style}로 답변해주세요."),
+    ("system", "당신은 {role}입니다. {style} 답변해주세요."),
     ("human", "{question}")
 ])
 
