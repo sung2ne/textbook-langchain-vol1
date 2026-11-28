@@ -5,7 +5,7 @@ from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
 
 # 컴포넌트 설정
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 parser = StrOutputParser()
 
 prompt = ChatPromptTemplate.from_messages([

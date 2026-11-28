@@ -3,7 +3,7 @@ from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 # JSON 로드
 with open("users.json", "r", encoding="utf-8") as f:
@@ -25,14 +25,6 @@ def query_json(data: dict, question: str) -> str:
     return chain.invoke({"data": data_text, "question": question})
 
 
-# 예시 JSON
-example_data = {
-    "users": [
-        {"name": "김철수", "age": 28, "city": "서울"},
-        {"name": "이영희", "age": 32, "city": "부산"},
-        {"name": "박민수", "age": 25, "city": "서울"},
-    ]
-}
-
-print(query_json(example_data, "서울에 사는 사용자는 몇 명이야?"))
-print(query_json(example_data, "평균 나이는?"))
+# 사용
+print(query_json(data, "서울에 사는 사용자는 몇 명이야?"))
+print(query_json(data, "평균 나이는?"))

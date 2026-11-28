@@ -4,7 +4,7 @@ from logging.handlers import RotatingFileHandler
 def setup_logging(log_file: str = "app.log"):
     """로깅 설정"""
     logger = logging.getLogger()
-    logger.setLevel(logging.INFO)
+    logger.setLevel(logging.DEBUG)  # 걸러내기는 핸들러 레벨에서
 
     # 포맷
     formatter = logging.Formatter(
