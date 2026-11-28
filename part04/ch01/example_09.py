@@ -7,7 +7,7 @@ prompt = ChatPromptTemplate.from_messages([
     ("human", "번역해주세요: {text}")
 ])
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 parser = StrOutputParser()
 
 translate_chain = prompt | llm | parser

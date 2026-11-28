@@ -53,7 +53,7 @@ class PracticalMemory:
 
 
 # 사용 예시
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 memory = PracticalMemory(llm, buffer_size=4)
 
 def chat(user_input):
