@@ -7,7 +7,7 @@ prompt = ChatPromptTemplate.from_messages([
     ("system", "당신은 친절한 어시스턴트입니다."),
     ("human", "{question}")
 ])
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 parser = StrOutputParser()
 
 # 체인 생성
