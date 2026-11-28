@@ -5,4 +5,4 @@ def add_exclamation(text):
 
 chain = RunnableLambda(add_exclamation)
 result = chain.invoke("Hello")
-print(result)  # "Hello!"
+print(result)  # Hello!

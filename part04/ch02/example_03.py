@@ -5,4 +5,4 @@ chain = RunnablePassthrough.assign(
 )
 
 result = chain.invoke({"text": "hello"})
-print(result)  # {"text": "hello", "uppercase": "HELLO"}
+print(result)  # {'text': 'hello', 'uppercase': 'HELLO'}

@@ -3,7 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 import requests
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 def get_weather(city: str) -> dict:
     """날씨 정보 가져오기 (실제로는 API 키 필요)"""
