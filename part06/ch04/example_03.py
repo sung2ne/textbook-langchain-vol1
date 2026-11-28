@@ -3,8 +3,9 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda, RunnableParallel
 import requests
+from datetime import date
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 class IntegratedAssistant:
     def __init__(self):
@@ -14,7 +15,7 @@ class IntegratedAssistant:
         """환율 정보"""
         try:
             response = requests.get(
-                "https://api.exchangerate-api.com/v4/latest/USD",
+                "https://open.er-api.com/v6/latest/USD",
                 timeout=5
             )
             data = response.json()
@@ -28,7 +29,7 @@ class IntegratedAssistant:
         """공휴일 정보"""
         try:
             response = requests.get(
-                "https://date.nager.at/api/v3/PublicHolidays/2024/KR",
+                f"https://nagerholidays.com/api/v4/Holidays/KR/{date.today().year}",
                 timeout=5
             )
             holidays = response.json()[:3]
