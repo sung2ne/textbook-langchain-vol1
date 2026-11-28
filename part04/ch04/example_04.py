@@ -1,8 +1,9 @@
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnableParallel
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 parser = StrOutputParser()
 
 # 요약 체인
@@ -32,12 +33,12 @@ sentiment_prompt = ChatPromptTemplate.from_template("""
 
 톤 (긍정적/부정적/중립적):""")
 
-# 병렬 실행
-analysis_chain = {
+# 병렬 실행 (딕셔너리를 RunnableParallel로 감싸야 invoke를 호출할 수 있다)
+analysis_chain = RunnableParallel({
     "summary": summary_prompt | llm | parser,
     "keywords": keyword_prompt | llm | parser,
     "sentiment": sentiment_prompt | llm | parser,
-}
+})
 
 # 사용
 document = """

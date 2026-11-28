@@ -1,6 +1,6 @@
 from langchain_ollama import ChatOllama
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 # 첫 번째 대화
 response1 = llm.invoke("내 이름은 철수야")

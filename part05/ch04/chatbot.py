@@ -1,4 +1,3 @@
-# chatbot.py
 
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
@@ -9,7 +8,7 @@ from langchain_core.runnables.history import RunnableWithMessageHistory
 class Chatbot:
     def __init__(
         self,
-        model: str = "llama4",
+        model: str = "llama3.2",
         system_prompt: str = None,
         max_history: int = 10
     ):

@@ -7,7 +7,7 @@ import requests
 from bs4 import BeautifulSoup
 from datetime import datetime
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 class SmartAssistant:
     def __init__(self):
@@ -48,7 +48,7 @@ class SmartAssistant:
 
         # 환율
         try:
-            resp = requests.get("https://api.exchangerate-api.com/v4/latest/USD", timeout=5)
+            resp = requests.get("https://open.er-api.com/v6/latest/USD", timeout=5)
             rates = resp.json()["rates"]
             data_parts.append(f"[환율] 1 USD = {rates['KRW']:.0f} KRW, {rates['JPY']:.0f} JPY, {rates['EUR']:.2f} EUR")
         except:
@@ -68,7 +68,7 @@ class SmartAssistant:
         return self.data_cache
 
     def chat(self, message: str, session_id: str = "default") -> str:
-        # 데이터 새로고침 (5분마다 또는 캐시 없을 때)
+        # 캐시가 비어 있을 때만 데이터를 가져옵니다 (다시 가져오려면 /refresh)
         if not self.data_cache:
             self._fetch_all_data()
 
