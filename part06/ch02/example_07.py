@@ -29,6 +29,7 @@ def get_data_with_fallback(url: str, fallback_data: dict) -> dict:
     return data
 
 
-# 사용
+# 사용: api.example.com은 없는 주소라 요청이 실패하고 기본값이 돌아옵니다
 fallback = {"temp": 20, "description": "정보 없음"}
 weather = get_data_with_fallback("https://api.example.com/weather", fallback)
+print(weather)  # {'temp': 20, 'description': '정보 없음'}

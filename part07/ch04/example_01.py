@@ -47,7 +47,7 @@ class KnowledgeBase:
 
     def _setup_chain(self):
         """LLM 체인 설정"""
-        self.llm = ChatOllama(model="llama4")
+        self.llm = ChatOllama(model="llama3.2")
 
         self.prompt = ChatPromptTemplate.from_messages([
             ("system", """당신은 회사의 지식 베이스를 기반으로 답변하는 어시스턴트입니다.

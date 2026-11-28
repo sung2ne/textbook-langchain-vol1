@@ -1,5 +1,5 @@
 # 2권에서 배울 내용 미리보기
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 
 # 문서를 벡터로 변환하여 저장
 vectorstore = Chroma.from_documents(

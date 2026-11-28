@@ -1,62 +1,34 @@
-class ProductAnalyzer:
-    # ... 기존 코드 ...
+from analyzer import ProductAnalyzer
+from models import ProductStore
 
-    def compare(self, products: list[Product]) -> dict:
-        """여러 상품 비교"""
-        if len(products) < 2:
-            return {"error": "비교하려면 2개 이상의 상품이 필요합니다"}
+# 저장된 상품 불러오기
+store = ProductStore()
+products = store.get_all()
 
-        # 상품 정보 합치기
-        products_text = "\n\n---\n\n".join([
-            f"[상품 {i+1}]\n{p.to_text()}"
-            for i, p in enumerate(products)
-        ])
+if products:
+    analyzer = ProductAnalyzer()
 
-        prompt = ChatPromptTemplate.from_template("""
-다음 상품들을 비교 분석해주세요.
+    # 모든 상품 요약
+    print("=== 상품 요약 ===")
+    for p in products:
+        summary = analyzer.summarize(p)
+        print(f"- {p.name}: {summary}")
 
-{products}
+    # 비교 분석
+    if len(products) >= 2:
+        print("\n=== 비교 분석 ===")
+        comparison = analyzer.compare_text(products)
+        print(comparison)
 
-다음 JSON 형식으로 응답해주세요:
-{{
-    "comparison_table": {{
-        "항목1": {{"상품1": "값", "상품2": "값"}},
-        "항목2": {{"상품1": "값", "상품2": "값"}}
-    }},
-    "winner": {{
-        "성능": "상품 번호",
-        "가성비": "상품 번호",
-        "종합": "상품 번호"
-    }},
-    "recommendation": "종합 추천 의견"
-}}
+    # 질문 응답
+    print("\n=== Q&A ===")
+    questions = [
+        "가장 화면이 큰 제품은?",
+        "배터리가 가장 오래가는 제품은?",
+        "가장 가격이 저렴한 제품은?",
+    ]
 
-JSON만 출력하세요.
-""")
-
-        chain = prompt | self.llm | JsonOutputParser()
-
-        try:
-            result = chain.invoke({"products": products_text})
-            return result
-        except Exception as e:
-            return {"error": str(e)}
-
-    def compare_simple(self, products: list[Product]) -> str:
-        """간단한 비교 (텍스트)"""
-        products_text = "\n\n---\n\n".join([
-            f"[상품 {i+1}]\n{p.to_text()}"
-            for i, p in enumerate(products)
-        ])
-
-        prompt = ChatPromptTemplate.from_template("""
-다음 상품들을 비교해주세요.
-
-{products}
-
-비교 결과를 표 형식과 함께 설명해주세요.
-어떤 상품이 어떤 용도에 적합한지 추천해주세요.
-""")
-
-        chain = prompt | self.llm | StrOutputParser()
-        return chain.invoke({"products": products_text})
+    for q in questions:
+        answer = analyzer.ask(products, q)
+        print(f"Q: {q}")
+        print(f"A: {answer}\n")

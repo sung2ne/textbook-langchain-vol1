@@ -2,9 +2,7 @@ from langchain_core.chat_history import InMemoryChatMessageHistory
 
 
 class OptimizedChatHistory(InMemoryChatMessageHistory):
-    def __init__(self, max_messages: int = 20):
-        super().__init__()
-        self.max_messages = max_messages
+    max_messages: int = 20
 
     def add_message(self, message):
         super().add_message(message)

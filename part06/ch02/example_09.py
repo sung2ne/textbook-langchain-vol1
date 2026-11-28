@@ -13,8 +13,8 @@ async def fetch_multiple(urls):
 
 # 사용
 urls = [
-    "https://api.exchangerate-api.com/v4/latest/USD",
-    "https://date.nager.at/api/v3/PublicHolidays/2024/KR",
+    "https://open.er-api.com/v6/latest/USD",
+    "https://nagerholidays.com/api/v4/Holidays/KR/2026",
 ]
 
 results = asyncio.run(fetch_multiple(urls))
