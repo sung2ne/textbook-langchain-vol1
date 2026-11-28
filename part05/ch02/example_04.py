@@ -1,4 +1,5 @@
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.messages import HumanMessage, AIMessage
 
 prompt = ChatPromptTemplate.from_messages([
     ("system", "당신은 {role}입니다."),

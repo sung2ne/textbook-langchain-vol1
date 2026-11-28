@@ -1,8 +1,9 @@
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnableParallel, RunnablePassthrough
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 # 감정 분석 체인
 sentiment_prompt = ChatPromptTemplate.from_template(
@@ -16,12 +17,12 @@ keyword_prompt = ChatPromptTemplate.from_template(
 )
 keyword_chain = keyword_prompt | llm | StrOutputParser()
 
-# 병렬 실행
-analysis_chain = {
+# 병렬 실행 (딕셔너리를 RunnableParallel로 감싸야 invoke를 호출할 수 있다)
+analysis_chain = RunnableParallel({
     "sentiment": sentiment_chain,
     "keywords": keyword_chain,
     "original": RunnablePassthrough()  # 원본 유지
-}
+})
 
 result = analysis_chain.invoke({"text": "이 제품 정말 좋아요! 배송도 빠르고 품질도 최고입니다."})
 print(result)
