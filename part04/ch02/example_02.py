@@ -3,7 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 # 질문을 영어로 번역하는 체인
 translate_prompt = ChatPromptTemplate.from_template(

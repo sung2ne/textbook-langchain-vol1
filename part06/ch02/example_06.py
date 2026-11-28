@@ -2,17 +2,18 @@ from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 import requests
+from datetime import date
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 def get_exchange_rate():
     """환율 정보"""
-    response = requests.get("https://api.exchangerate-api.com/v4/latest/USD")
+    response = requests.get("https://open.er-api.com/v6/latest/USD")
     return response.json()["rates"]
 
 def get_holidays(year: int, country: str):
     """공휴일 정보"""
-    response = requests.get(f"https://date.nager.at/api/v3/PublicHolidays/{year}/{country}")
+    response = requests.get(f"https://nagerholidays.com/api/v4/Holidays/{country}/{year}")
     return response.json()
 
 def travel_advisor(destination: str, budget_usd: float):
@@ -31,8 +32,11 @@ def travel_advisor(destination: str, budget_usd: float):
     country_code = country_map.get(destination, "DE")
 
     try:
-        holidays = get_holidays(2024, country_code)[:5]
-        holiday_text = "\n".join([f"- {h['date']}: {h['name']}" for h in holidays])
+        # 올해와 내년 공휴일 중 오늘 이후의 것만 5개
+        today = date.today()
+        holidays = get_holidays(today.year, country_code) + get_holidays(today.year + 1, country_code)
+        upcoming = [h for h in holidays if h["date"] >= today.isoformat()][:5]
+        holiday_text = "\n".join([f"- {h['date']}: {h['name']}" for h in upcoming])
     except:
         holiday_text = "정보 없음"
 

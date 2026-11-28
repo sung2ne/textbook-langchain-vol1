@@ -31,7 +31,7 @@ def main():
             response = chatbot.process(user_input)
             print(f"\n🤖 AI: {response}\n")
 
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):  # Ctrl+C 또는 입력 끝(Ctrl+D)
             print("\n\n안녕히 가세요! 👋")
             break
         except Exception as e:
