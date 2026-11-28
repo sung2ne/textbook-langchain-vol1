@@ -2,7 +2,7 @@ from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 parser = JsonOutputParser()
 
 extract_prompt = ChatPromptTemplate.from_template("""
@@ -24,4 +24,4 @@ text = """
 
 result = chain.invoke({"text": text})
 print(result)
-# {"people": ["김철수", "이영희"], "places": ["서울", "부산"], "dates": ["2024년 1월 15일"]}
+# {'people': ['김철수', '이영희'], 'places': ['서울', '부산'], 'dates': ['2024년 1월 15일']}

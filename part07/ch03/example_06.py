@@ -3,7 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 import json
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 def transform_data(data: str, instruction: str) -> str:
     prompt = ChatPromptTemplate.from_template("""

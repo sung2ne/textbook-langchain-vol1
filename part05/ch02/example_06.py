@@ -3,7 +3,7 @@ from langchain_community.chat_message_histories import SQLChatMessageHistory
 # SQLite 데이터베이스에 저장
 history = SQLChatMessageHistory(
     session_id="user123",
-    connection_string="sqlite:///chat_history.db"
+    connection="sqlite:///chat_history.db"
 )
 
 history.add_user_message("안녕하세요")

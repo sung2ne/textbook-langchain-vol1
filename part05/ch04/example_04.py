@@ -7,7 +7,7 @@ import uuid
 
 class MultiSessionChatbot:
     def __init__(self):
-        self.llm = ChatOllama(model="llama4")
+        self.llm = ChatOllama(model="llama3.2")
         self.sessions = {}
 
         self.prompt = ChatPromptTemplate.from_messages([

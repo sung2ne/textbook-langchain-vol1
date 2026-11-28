@@ -3,6 +3,8 @@ from bs4 import BeautifulSoup
 
 def extract_main_content(url):
     response = requests.get(url)
+    # 헤더에 charset이 없으면 본문에서 인코딩을 추정합니다 (한글 깨짐 방지)
+    response.encoding = response.apparent_encoding
     soup = BeautifulSoup(response.text, "html.parser")
 
     # 불필요한 요소 제거
