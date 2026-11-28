@@ -1,7 +1,7 @@
 from langchain_ollama import ChatOllama
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 # 대화 기록 저장
 conversation = [

@@ -1,4 +1,4 @@
 import requests
 
-robots = requests.get("https://example.com/robots.txt")
+robots = requests.get("https://news.ycombinator.com/robots.txt")
 print(robots.text)

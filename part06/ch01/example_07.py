@@ -2,7 +2,7 @@ from langchain_ollama import ChatOllama
 from langchain_community.document_loaders import WebBaseLoader
 from langchain_core.prompts import ChatPromptTemplate
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 # 웹 페이지 로드
 loader = WebBaseLoader("https://news.ycombinator.com/")

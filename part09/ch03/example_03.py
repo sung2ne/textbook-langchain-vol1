@@ -5,11 +5,14 @@ logger = logging.getLogger(__name__)
 
 
 class ProductChatbot:
-    def __init__(self):
+    def __init__(self, data_file: str = "products.json"):
         logger.info("챗봇 초기화")
-        self.store = ProductStore()
+        self.store = ProductStore(data_file)
+        self.scraper = ProductScraper(use_llm=False)
         self.analyzer = ProductAnalyzer()
+        self.history_store = {}
         self.request_count = 0
+        self._setup_chain()
 
     def process(self, user_input: str, session_id: str = "default") -> str:
         """사용자 입력 처리"""

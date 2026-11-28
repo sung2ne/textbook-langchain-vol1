@@ -1,6 +1,9 @@
-import requests
-from bs4 import BeautifulSoup
+from langchain_community.document_loaders import (
+    TextLoader,
+    PyPDFLoader,
+    CSVLoader,
+    DirectoryLoader,
+)
 
-response = requests.get(url)
-soup = BeautifulSoup(response.text, "html.parser")
-content = soup.select_one("article").get_text()
+loader = TextLoader("file.txt", encoding="utf-8")
+documents = loader.load()

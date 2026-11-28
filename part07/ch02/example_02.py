@@ -24,8 +24,8 @@ def find_relevant_chunks(question: str, chunks: list, top_k: int = 3) -> list:
     return [chunk for score, chunk in scored_chunks[:top_k] if score > 0]
 
 
-# 사용
-relevant = find_relevant_chunks("설립일", chunks)
+# 사용 (부분 문자열로 찾으므로 "설립일"보다 "설립"이 "설립되었습니다"에도 맞습니다)
+relevant = find_relevant_chunks("설립", chunks)
 context = "\n\n".join([c.page_content for c in relevant])
 
 response = chain.invoke({

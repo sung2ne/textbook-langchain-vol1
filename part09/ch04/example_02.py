@@ -1,7 +1,7 @@
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 prompt = ChatPromptTemplate.from_template("{question}")
 chain = prompt | llm

@@ -11,8 +11,8 @@ def generate_data_summary(df: pd.DataFrame) -> str:
     for col in numeric_cols:
         summary.append(f"{col}: 평균 {df[col].mean():.2f}, 최소 {df[col].min()}, 최대 {df[col].max()}")
 
-    # 카테고리형 컬럼 통계
-    object_cols = df.select_dtypes(include=['object']).columns
+    # 카테고리형 컬럼 통계 (문자열 열은 pandas 2에서 object, pandas 3에서 str 형)
+    object_cols = df.select_dtypes(include=['object', 'string']).columns
     for col in object_cols:
         unique_count = df[col].nunique()
         summary.append(f"{col}: {unique_count}개 고유값")

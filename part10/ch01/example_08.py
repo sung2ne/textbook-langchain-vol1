@@ -1,19 +1,6 @@
-from langchain_core.chat_history import InMemoryChatMessageHistory
-from langchain_core.runnables.history import RunnableWithMessageHistory
+import requests
+from bs4 import BeautifulSoup
 
-store = {}
-
-def get_history(session_id):
-    if session_id not in store:
-        store[session_id] = InMemoryChatMessageHistory()
-    return store[session_id]
-
-chatbot = RunnableWithMessageHistory(
-    chain,
-    get_history,
-    input_messages_key="input",
-    history_messages_key="history"
-)
-
-config = {"configurable": {"session_id": "user1"}}
-chatbot.invoke({"input": "안녕"}, config=config)
+response = requests.get(url)
+soup = BeautifulSoup(response.text, "html.parser")
+content = soup.select_one("article").get_text()

@@ -1,5 +1,6 @@
 import traceback
 from datetime import datetime
+from functools import wraps
 
 
 class ErrorTracker:
