@@ -3,7 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_community.document_loaders import TextLoader
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 # 문서 로드
 loader = TextLoader("company_info.txt", encoding="utf-8")
