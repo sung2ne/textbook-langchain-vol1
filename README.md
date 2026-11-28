@@ -1,34 +1,58 @@
-# 소설처럼 읽는 LangChain과 생성형 AI 1권 - 실습 코드
+# 깊이 파는 LangChain과 생성형 AI 1권 - 실습 코드
 
-[iBetter Books 교재](https://text.ibetter.kr/langchain-vol1)의 실습 코드 저장소입니다.
+[iBetter Books 교재](https://text.ibetter.kr/langchain-vol1)의 실습 코드 저장소입니다. 본문의 코드 블록을 그대로 모아 만들었습니다(2026-11-28 본문 기준).
 
 Ollama와 LangChain으로 시작하는 생성형 AI 입문서로, 로컬 LLM 실행부터 체인 구성, 메모리, 웹 연동, 문서 처리까지 단계별로 학습합니다.
 
 ## 사용 방법
 
-원하는 챕터의 브랜치를 체크아웃하면 해당 시점까지의 완성된 프로젝트를 받을 수 있습니다.
+각 브랜치에는 해당 챕터까지의 코드가 누적 적용되어 있습니다. 예제 파일은 `main` 브랜치가 아니라 장별 브랜치에 있으므로, 먼저 원하는 브랜치로 이동합니다.
 
 ```bash
 # 저장소 클론
 git clone https://github.com/sung2ne/textbook-langchain-vol1.git
 cd textbook-langchain-vol1
 
-# 가상환경 생성 및 활성화
+# 원하는 챕터로 이동
+git checkout part05/chapter-02   # PART 05의 02장까지 완성된 코드
+
+# 가상환경 생성 및 활성화 (Python 3.12로 만드는 명령은 PART 01 Ch 02)
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 
-# 의존성 설치
+# 의존성 설치 (이 책의 기준 판으로 고정되어 있습니다)
 pip install -r requirements.txt
 
-# 원하는 챕터로 이동
-git checkout part05/chapter-02   # PART 05의 02장까지 완성된 코드
+# 예제 실행 (브랜치 안의 partNN/chNN 폴더에 있습니다)
+python part05/ch02/example_01.py
 ```
+
+`requirements.txt`는 PART 00 Ch 04의 고정 설치 명령과 같은 판(`langchain==1.5.2`, `langchain-core==1.8.5`, `langchain-community==0.4.2`, `langchain-ollama==1.2.0`, `langchain-text-splitters==1.2.0`, `langchain-openai==1.8.5`, `"sqlalchemy[asyncio]==2.1.9"`)에 예제가 쓰는 패키지를 본문의 판 그대로 더한 것입니다. 이 책은 Python 3.12로 코드를 검증했습니다.
+
+## 폴더와 파일 규칙
+
+| 무엇 | 어디에 |
+|------|--------|
+| 본문이 파일 이름을 붙이지 않은 코드 블록 | `partNN/chNN/example_NN.py` (장 안에서 본문 순서대로 번호. 한 줄짜리 조각은 넣지 않습니다) |
+| 본문이 이름을 붙인 파일 (`hello_langchain.py`, `chatbot.py`, `products.csv` 등) | 그 장 폴더에 같은 이름으로 |
+| PART 08·09 상품 비교 챗봇 | 장 폴더마다 그 장까지의 프로젝트 파일 전체 (`part08/ch05/main.py`, `part09/ch01/src/product_compare/`) |
+
+- 파일을 읽거나 쓰는 예제는 그 장 폴더로 이동해 실행합니다(예: `cd part07/ch03 && python example_01.py`). 본문이 내용을 싣지 않은 입력 파일(`example.txt`, `document.pdf` 등)은 직접 준비합니다.
+- PART 08 챗봇은 `cd part08/ch05 && python main.py`로 실행합니다. PART 09 Ch 01부터는 `src/product_compare/` 패키지 구조라 그 장 폴더에서 `pip install -e .`로 설치한 뒤 `product-compare`로 실행합니다. 웹 UI는 Ch 02부터 같은 폴더에서 `streamlit run app.py`로 띄웁니다.
+- 한 장 안에서 파일을 바꿔 가는 곳은 장이 끝난 상태만 들어 있습니다. PART 08 Ch 02의 `scraper.py`는 마지막 `(전체)` 판이라, 그 앞에서 함수판 `scraper.py`를 쓰던 예제는 그대로는 실행되지 않습니다.
+- 예제 중에는 앞 블록에 이어서 실행하는 조각도 있습니다. 본문의 설명을 함께 봅니다.
 
 ## 브랜치 목록
 
-각 브랜치는 해당 챕터까지의 코드가 누적 적용되어 독립적으로 실행 가능합니다. 총 **36개** 브랜치가 제공됩니다.
+PART 00부터 PART 10까지 챕터별로 총 **37개** 브랜치가 제공됩니다.
 
-> PART 01은 환경 설정 위주로 05장(OpenAI API 키 설정)만 브랜치가 있습니다. PART 02부터 본격적인 LangChain 코드가 시작됩니다.
+> PART 00과 PART 01은 소개와 환경 설정 챕터라 코드가 있는 장만 브랜치가 있습니다. PART 00은 01장(OpenAI API와 LangChain 호출 비교), PART 01은 05장(OpenAI API 키 설정)입니다. PART 02부터 본격적인 LangChain 코드가 시작됩니다.
+
+### PART 00. 들어가기
+
+| 브랜치 | 내용 |
+|--------|------|
+| `part00/chapter-01` | 이 책에 대하여 |
 
 ### PART 01. 개발 환경 준비
 
@@ -118,31 +142,24 @@ git checkout part05/chapter-02   # PART 05의 02장까지 완성된 코드
 
 ## 기술 스택
 
-- **언어**: Python 3.11+
-- **LLM 프레임워크**: LangChain 0.3.x
-- **로컬 LLM**: Ollama (llama4)
-- **클라우드 LLM**: OpenAI GPT-4o-mini
-- **웹 UI**: Streamlit
+- **언어**: Python 3.11 이상 (3.12로 검증)
+- **LLM 프레임워크**: LangChain 1.5.2 (`langchain-core` 1.8.5)
+- **로컬 LLM**: Ollama (`llama3.2`)
+- **클라우드 LLM(선택)**: OpenAI (모델 ID는 환경 변수 `OPENAI_MODEL`, 기본값 `gpt-6-luna`)
+- **웹 UI**: Streamlit 1.67.0
 - **문서 처리**: pypdf, BeautifulSoup4
 
-## 실행 방법
+## 실행 준비
 
 ```bash
-# 의존성 설치
-pip install -r requirements.txt
-
-# OpenAI API 키 설정 (필요한 경우)
+# OpenAI API 키 설정 (필요한 경우, PART 01 Ch 05)
 cp .env.example .env
 # .env 파일에 OPENAI_API_KEY 입력
 
-# Ollama 설치 및 모델 다운로드 (로컬 LLM 사용 시)
-# https://ollama.com 에서 설치 후
-ollama pull llama4
-
-# 예제 실행
-python example_01.py
+# Ollama 설치 후 모델 다운로드 (PART 01 Ch 03)
+ollama pull llama3.2
 ```
 
 ## 라이선스
 
-이 저장소는 [소설처럼 읽는 LangChain과 생성형 AI 1권](https://text.ibetter.kr/langchain-vol1) 교재의 실습 코드입니다.
+이 저장소는 [깊이 파는 LangChain과 생성형 AI 1권](https://text.ibetter.kr/langchain-vol1) 교재의 실습 코드입니다.
