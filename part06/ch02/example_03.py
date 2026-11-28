@@ -1,6 +1,6 @@
 import requests
 
-url = "https://api.exchangerate-api.com/v4/latest/USD"
+url = "https://open.er-api.com/v6/latest/USD"
 response = requests.get(url)
 data = response.json()
 
