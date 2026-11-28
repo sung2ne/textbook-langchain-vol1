@@ -3,7 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 parser = StrOutputParser()
 
 # 청크별 요약 프롬프트

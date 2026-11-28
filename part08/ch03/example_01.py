@@ -1,50 +1,28 @@
-from langchain_ollama import ChatOllama
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
+from analyzer import ProductAnalyzer
 from models import Product
-from typing import Optional
 
+# 테스트 상품
+product = Product(
+    name="갤럭시 S24 울트라",
+    price=1650000,
+    url="https://example.com/galaxy",
+    description="삼성의 최신 플래그십 스마트폰",
+    specs={
+        "디스플레이": "6.8인치 QHD+ Dynamic AMOLED 2X",
+        "프로세서": "Snapdragon 8 Gen 3",
+        "RAM": "12GB",
+        "배터리": "5000mAh",
+        "카메라": "200MP"
+    }
+)
 
-class ProductAnalyzer:
-    def __init__(self):
-        self.llm = ChatOllama(model="llama4")
+# 분석
+analyzer = ProductAnalyzer()
+result = analyzer.analyze(product)
 
-    def analyze(self, product: Product) -> dict:
-        """단일 상품 분석"""
-        prompt = ChatPromptTemplate.from_template("""
-다음 상품을 분석해주세요.
-
-{product_info}
-
-다음 JSON 형식으로 응답해주세요:
-{{
-    "summary": "상품 요약 (50자 이내)",
-    "pros": ["장점1", "장점2", "장점3"],
-    "cons": ["단점1", "단점2"],
-    "target_user": "추천 대상",
-    "value_rating": "가성비 평가 (상/중/하)"
-}}
-
-JSON만 출력하세요.
-""")
-
-        chain = prompt | self.llm | JsonOutputParser()
-
-        try:
-            result = chain.invoke({"product_info": product.to_text()})
-            return result
-        except Exception as e:
-            return {"error": str(e)}
-
-    def summarize(self, product: Product) -> str:
-        """상품 요약"""
-        prompt = ChatPromptTemplate.from_template("""
-다음 상품을 한 문장으로 요약해주세요.
-
-{product_info}
-
-요약:
-""")
-
-        chain = prompt | self.llm | StrOutputParser()
-        return chain.invoke({"product_info": product.to_text()})
+print("=== 분석 결과 ===")
+print(f"요약: {result.get('summary')}")
+print(f"장점: {result.get('pros')}")
+print(f"단점: {result.get('cons')}")
+print(f"추천 대상: {result.get('target_user')}")
+print(f"가성비: {result.get('value_rating')}")

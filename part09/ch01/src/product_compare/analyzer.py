@@ -1,13 +1,13 @@
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
-from models import Product
+from .models import Product
 from typing import Optional
 
 
 class ProductAnalyzer:
     def __init__(self):
-        self.llm = ChatOllama(model="llama4")
+        self.llm = ChatOllama(model="llama3.2")
 
     def analyze(self, product: Product) -> dict:
         """단일 상품 분석"""
@@ -18,12 +18,14 @@ class ProductAnalyzer:
 
 JSON 형식:
 {{"summary": "요약", "pros": ["장점"], "cons": ["단점"], "target_user": "추천 대상", "value_rating": "상/중/하"}}
+
+JSON만 출력하세요.
 """)
 
         chain = prompt | self.llm | JsonOutputParser()
 
         try:
-            return chain.invoke({"product_info": product.to_text()})
+            return chain.invoke({"product_info": product.to_text()}) or {"error": "JSON을 해석하지 못했습니다"}
         except Exception as e:
             return {"error": str(e)}
 
@@ -51,12 +53,14 @@ JSON 형식:
 
 JSON 형식:
 {{"comparison": "비교 요약", "winner": {{"성능": "번호", "가성비": "번호"}}, "recommendation": "추천"}}
+
+JSON만 출력하세요.
 """)
 
         chain = prompt | self.llm | JsonOutputParser()
 
         try:
-            return chain.invoke({"products": products_text})
+            return chain.invoke({"products": products_text}) or {"error": "JSON을 해석하지 못했습니다"}
         except Exception as e:
             return {"error": str(e)}
 
@@ -85,7 +89,9 @@ JSON 형식:
 요구사항: {requirements}
 
 JSON 형식:
-{{"recommended_index": 번호, "reason": "이유", "match_score": 1-10}}
+{{"recommended_index": 상품 번호, "reason": "이유", "match_score": 1-10}}
+
+JSON만 출력하세요.
 """)
 
         chain = prompt | self.llm | JsonOutputParser()
@@ -95,7 +101,7 @@ JSON 형식:
                 "products": products_text,
                 "requirements": requirements
             })
-            idx = result.get("recommended_index", 0)
+            idx = int(result.get("recommended_index", 0)) - 1  # 상품 번호는 1부터
             if 0 <= idx < len(products):
                 result["recommended_product"] = products[idx].name
             return result

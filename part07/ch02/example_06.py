@@ -27,5 +27,5 @@ def is_relevant_question(question: str, document: str) -> bool:
 # 사용
 document = "ABC 회사는 AI 서비스를 제공합니다..."
 
-print(is_relevant_question("회사 서비스가 뭐야?", document))  # True
-print(is_relevant_question("오늘 날씨가 어때?", document))   # False
+print(is_relevant_question("회사 서비스가 뭐야?", document))  # 기대 결과: True
+print(is_relevant_question("오늘 날씨가 어때?", document))   # 기대 결과: False

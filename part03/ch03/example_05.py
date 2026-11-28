@@ -1,7 +1,7 @@
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 template = ChatPromptTemplate.from_messages([
     ("system", "당신은 {language} 전문가입니다."),
