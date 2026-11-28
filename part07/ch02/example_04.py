@@ -4,7 +4,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 class DocumentChatbot:
     def __init__(self, document_text: str):
@@ -59,7 +59,7 @@ ABC 주식회사는 2010년 1월 15일에 설립되었습니다.
 
 ## 연락처
 - 대표전화: 02-1234-5678
-- 이메일: contact@abc.com
+- 이메일: contact@example.com
 """
 
 bot = DocumentChatbot(document)
