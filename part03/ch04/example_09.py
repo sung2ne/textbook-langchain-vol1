@@ -1,9 +1,9 @@
-from langchain_core.output_parsers import PydanticOutputParser
-from pydantic import BaseModel, Field
+from langchain_core.output_parsers import JsonOutputParser
 
-class Person(BaseModel):
-    name: str = Field(description="이름")
-    age: int = Field(description="나이")
+parser = JsonOutputParser()
 
-parser = PydanticOutputParser(pydantic_object=Person)
-print(parser.get_format_instructions())
+try:
+    result = parser.invoke("이것은 JSON이 아닙니다")
+except Exception as e:
+    print(f"파싱 실패: {e}")
+    # 대체 로직 실행
