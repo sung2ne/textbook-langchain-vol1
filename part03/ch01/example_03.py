@@ -1,14 +1,5 @@
-from langchain_ollama import ChatOllama
-
-llm = ChatOllama(model="llama4")
-
-questions = [
-    "Python이 뭐야?",
-    "1 + 1은?",
-    "오늘 기분이 어때?"
-]
-
-for question in questions:
-    response = llm.invoke(question)
-    print(f"Q: {question}")
-    print(f"A: {response.content}\n")
+llm = ChatOllama(
+    model="llama3.2",
+    temperature=0.7,     # 낮을수록 일관되고 높을수록 다양함 (Ollama 기본값 0.8)
+    num_predict=100,     # 최대 생성 토큰 수
+)
