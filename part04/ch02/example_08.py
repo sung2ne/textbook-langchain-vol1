@@ -1,4 +1,4 @@
-from langchain_core.runnables import RunnableParallel
+from langchain_core.runnables import RunnableParallel, RunnableLambda
 
 parallel = RunnableParallel(
     upper=RunnableLambda(lambda x: x.upper()),
@@ -7,4 +7,4 @@ parallel = RunnableParallel(
 )
 
 result = parallel.invoke("Hello")
-print(result)  # {"upper": "HELLO", "lower": "hello", "length": 5}
+print(result)  # {'upper': 'HELLO', 'lower': 'hello', 'length': 5}

@@ -5,4 +5,4 @@ def process_text(text):
     return text.upper().strip()
 
 result = process_text.invoke("  hello  ")
-print(result)  # "HELLO"
+print(result)  # HELLO
