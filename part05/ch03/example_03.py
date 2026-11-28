@@ -60,7 +60,7 @@ class SummaryMemory:
 
 
 # 사용
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 memory = SummaryMemory(llm, max_messages=4)
 
 # 긴 대화 시뮬레이션

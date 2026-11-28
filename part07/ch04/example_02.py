@@ -40,14 +40,14 @@ ABC 테크는 2010년에 설립된 AI 전문 기업입니다.
 
 대표전화: 02-1234-5678
 팩스: 02-1234-5679
-이메일: contact@abctech.com
+이메일: contact@example.com
 
 고객센터 운영시간:
 - 평일: 09:00 - 18:00
 - 주말/공휴일: 휴무
 
 기술 지원:
-- 이메일: support@abctech.com
+- 이메일: support@example.com
 - 긴급 연락: 010-1234-5678 (24시간)
 """
         },
@@ -70,7 +70,7 @@ ABC 테크는 2010년에 설립된 AI 전문 기업입니다.
 
 4. 개인정보 삭제
 - 탈퇴 요청 시 즉시 삭제
-- support@abctech.com으로 요청
+- support@example.com으로 요청
 """,
             "refund.txt": """
 환불 정책
@@ -96,7 +96,7 @@ ABC 테크는 2010년에 설립된 AI 전문 기업입니다.
 시작하기 가이드
 
 1. 회원가입
-- 웹사이트 접속: www.abctech.com
+- 웹사이트 접속: www.example.com
 - 이메일 인증
 
 2. 제품 선택
@@ -109,7 +109,7 @@ ABC 테크는 2010년에 설립된 AI 전문 기업입니다.
 - API 키 발급
 
 4. 도움이 필요하면
-- 가이드 문서: docs.abctech.com
+- 가이드 문서: docs.example.com
 - 고객센터: 02-1234-5678
 """,
             "faq.txt": """

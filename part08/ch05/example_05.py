@@ -1,17 +1,16 @@
-class PriceAlert:
+from models import ProductStore
+
+
+class MultiUserChatbot:
     def __init__(self):
-        self.alerts = {}  # {url: target_price}
+        self.user_stores = {}  # {user_id: ProductStore}
+        self.user_histories = {}
 
-    def add_alert(self, url: str, target_price: int):
-        self.alerts[url] = target_price
+    def get_store(self, user_id: str) -> ProductStore:
+        if user_id not in self.user_stores:
+            self.user_stores[user_id] = ProductStore(f"products_{user_id}.json")
+        return self.user_stores[user_id]
 
-    def check_alerts(self, store: ProductStore) -> list[str]:
-        notifications = []
-        for product in store.get_all():
-            if product.url in self.alerts:
-                if product.price <= self.alerts[product.url]:
-                    notifications.append(
-                        f"🔔 {product.name}이 목표가 도달! "
-                        f"현재 {product.price:,}원"
-                    )
-        return notifications
+    def process(self, user_input: str, user_id: str) -> str:
+        store = self.get_store(user_id)
+        # ... 처리 로직
