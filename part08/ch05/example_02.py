@@ -1,7 +1,15 @@
-def safe_invoke(chain, inputs: dict, default="처리 중 오류가 발생했습니다."):
-    """안전한 체인 호출"""
-    try:
-        return chain.invoke(inputs)
-    except Exception as e:
-        print(f"[DEBUG] Error: {e}")
-        return default
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+logger = logging.getLogger(__name__)
+
+
+class ProductChatbot:
+    def process(self, user_input: str, session_id: str = "default") -> str:
+        logger.info(f"Input: {user_input[:50]}...")
+        response = self._process_internal(user_input, session_id)
+        logger.info(f"Output: {response[:50]}...")
+        return response

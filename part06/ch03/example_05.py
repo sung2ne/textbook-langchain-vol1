@@ -1,7 +1,7 @@
 from langchain_community.document_loaders import WebBaseLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# 1. 웹 페이지 로드
+# 1. 웹 페이지 로드 (설명용 주소이므로 실제로 읽을 기사 주소로 바꿉니다)
 loader = WebBaseLoader("https://example.com/article")
 documents = loader.load()
 

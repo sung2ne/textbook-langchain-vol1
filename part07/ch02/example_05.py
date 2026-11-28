@@ -2,7 +2,7 @@ from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 def qa_with_sources(question: str, documents: list) -> dict:
     # 문서 준비 (번호 부여)

@@ -5,7 +5,7 @@ from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
 import pandas as pd
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 class DataAnalystBot:
     def __init__(self, csv_path: str):

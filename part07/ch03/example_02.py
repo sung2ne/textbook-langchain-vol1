@@ -3,7 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 import pandas as pd
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 df = pd.read_csv("products.csv")
 

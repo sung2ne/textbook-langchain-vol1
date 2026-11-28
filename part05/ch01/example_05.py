@@ -28,7 +28,7 @@ class ConversationMemory:
 
 
 # 사용
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 memory = ConversationMemory(
     system_prompt="당신은 친절한 어시스턴트입니다.",
     max_messages=6
