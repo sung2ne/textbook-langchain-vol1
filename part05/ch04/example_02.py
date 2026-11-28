@@ -2,7 +2,7 @@ from langchain_ollama import ChatOllama
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 
 class StreamingChatbot:
-    def __init__(self, model: str = "llama4", system_prompt: str = None):
+    def __init__(self, model: str = "llama3.2", system_prompt: str = None):
         self.llm = ChatOllama(model=model)
         self.system_prompt = system_prompt or "당신은 친절한 AI 어시스턴트입니다."
         self.history = []
