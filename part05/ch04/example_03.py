@@ -46,7 +46,7 @@ def create_expert_chatbot(expert_type: str):
 
     system_prompt = expert_prompts.get(expert_type, "당신은 친절한 어시스턴트입니다.")
 
-    llm = ChatOllama(model="llama4")
+    llm = ChatOllama(model="llama3.2")
     prompt = ChatPromptTemplate.from_messages([
         ("system", system_prompt),
         MessagesPlaceholder(variable_name="history"),

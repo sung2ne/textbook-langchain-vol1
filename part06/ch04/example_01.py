@@ -6,7 +6,7 @@ from langchain_core.runnables.history import RunnableWithMessageHistory
 import requests
 from bs4 import BeautifulSoup
 
-llm = ChatOllama(model="llama4")
+llm = ChatOllama(model="llama3.2")
 
 class NewsBriefingBot:
     def __init__(self):
