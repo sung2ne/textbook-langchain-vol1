@@ -1,15 +1,9 @@
-from langchain_ollama import ChatOllama
+import os
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
 
-# 일관된 응답 (temperature=0)
-llm_consistent = ChatOllama(model="llama4", temperature=0)
+load_dotenv()  # .env 파일의 OPENAI_API_KEY(넣어 두었다면 OPENAI_MODEL도)를 읽습니다
 
-# 창의적 응답 (temperature=1)
-llm_creative = ChatOllama(model="llama4", temperature=1)
-
-question = "AI의 미래를 한 문장으로 예측해줘"
-
-print("Temperature 0:")
-print(llm_consistent.invoke(question).content)
-
-print("\nTemperature 1:")
-print(llm_creative.invoke(question).content)
+llm = ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-6-luna"))
+response = llm.invoke("안녕하세요!")
+print(response.content)
