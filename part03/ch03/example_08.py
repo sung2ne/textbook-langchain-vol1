@@ -5,4 +5,4 @@ template = ChatPromptTemplate.from_messages([
     ("human", "{question}")
 ])
 
-print(template.input_variables)  # ['role', 'question']
+print(template.input_variables)  # ['question', 'role']

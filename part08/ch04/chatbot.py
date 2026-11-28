@@ -1,5 +1,77 @@
+from langchain_ollama import ChatOllama
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.chat_history import InMemoryChatMessageHistory
+from langchain_core.runnables.history import RunnableWithMessageHistory
+
+from models import Product, ProductStore
+from scraper import ProductScraper
+from analyzer import ProductAnalyzer
+
+
 class ProductChatbot:
-    # ... 기존 코드 ...
+    def __init__(self):
+        self.store = ProductStore()
+        self.scraper = ProductScraper(use_llm=False)
+        self.analyzer = ProductAnalyzer()
+        self.history_store = {}
+
+        self._setup_chain()
+
+    def _setup_chain(self):
+        """대화 체인 설정"""
+        llm = ChatOllama(model="llama3.2")
+
+        self.prompt = ChatPromptTemplate.from_messages([
+            ("system", """당신은 상품 비교 전문가 어시스턴트입니다.
+
+현재 등록된 상품:
+{products}
+
+사용자의 질문에 위 상품 정보를 바탕으로 답변해주세요.
+상품 비교, 추천, 스펙 설명 등을 도와드립니다.
+
+등록된 상품이 없으면 먼저 상품을 추가하라고 안내해주세요.
+"""),
+            MessagesPlaceholder(variable_name="history"),
+            ("human", "{input}")
+        ])
+
+        self.chain = self.prompt | llm | StrOutputParser()
+        self.chatbot = RunnableWithMessageHistory(
+            self.chain,
+            self._get_history,
+            input_messages_key="input",
+            history_messages_key="history"
+        )
+
+    def _get_history(self, session_id: str):
+        if session_id not in self.history_store:
+            self.history_store[session_id] = InMemoryChatMessageHistory()
+        return self.history_store[session_id]
+
+    def _format_products(self) -> str:
+        """상품 목록 포맷팅"""
+        products = self.store.get_all()
+        if not products:
+            return "등록된 상품이 없습니다."
+
+        lines = []
+        for i, p in enumerate(products, 1):
+            lines.append(f"{i}. {p.name} - {p.price:,}원")
+            if p.specs:
+                specs = ", ".join(f"{k}: {v}" for k, v in p.specs.items())
+                lines.append(f"   스펙: {specs}")
+
+        return "\n".join(lines)
+
+    def chat(self, message: str, session_id: str = "default") -> str:
+        """대화 처리"""
+        config = {"configurable": {"session_id": session_id}}
+        return self.chatbot.invoke({
+            "input": message,
+            "products": self._format_products()
+        }, config=config)
 
     def process(self, user_input: str, session_id: str = "default") -> str:
         """사용자 입력 처리 (명령어 또는 대화)"""
@@ -170,3 +242,49 @@ class ProductChatbot:
         lines.append(f"적합도: {result.get('match_score', 'N/A')}/10")
 
         return "\n".join(lines)
+
+    def add_test_products(self):
+        """테스트용 상품 추가"""
+        test_products = [
+            Product(
+                name="갤럭시 S24 울트라 256GB",
+                price=1650000,
+                url="https://example.com/galaxy-s24",
+                description="삼성 최신 플래그십",
+                specs={
+                    "디스플레이": "6.8인치 QHD+",
+                    "프로세서": "Snapdragon 8 Gen 3",
+                    "RAM": "12GB",
+                    "배터리": "5000mAh",
+                }
+            ),
+            Product(
+                name="아이폰 15 Pro Max 256GB",
+                price=1900000,
+                url="https://example.com/iphone-15",
+                description="Apple 최신 플래그십",
+                specs={
+                    "디스플레이": "6.7인치 Super Retina XDR",
+                    "프로세서": "A17 Pro",
+                    "RAM": "8GB",
+                    "배터리": "4422mAh",
+                }
+            ),
+            Product(
+                name="픽셀 8 Pro 128GB",
+                price=1100000,
+                url="https://example.com/pixel-8",
+                description="Google AI 스마트폰",
+                specs={
+                    "디스플레이": "6.7인치 LTPO OLED",
+                    "프로세서": "Tensor G3",
+                    "RAM": "12GB",
+                    "배터리": "5050mAh",
+                }
+            ),
+        ]
+
+        for product in test_products:
+            self.store.add(product)
+
+        return f"✅ {len(test_products)}개 테스트 상품 추가됨"
